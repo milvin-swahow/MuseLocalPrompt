@@ -48,6 +48,7 @@
 - `applyEventInfo(...)`：候補ごとにイベント確定情報を投入。candidateId で upsert し、isEvent=false ならイベント化せず処理済みにする（既存イベントがあれば削除）。items は periods（startDate/endDate の配列）と datedItems（label＋startDate＋任意で endDate）も受け付ける。
 - `setEventSchedule(...)`：既存イベントの periods／datedItems／timeText を後から直す（eventId またはタイトル完全一致で指定）。
 - `addEventDirect({items})`：候補を経由せずイベントを直接作成する（title／startDate／endDate／venue／city 必須、timeText／url／sourceName／periods／datedItems 任意）。画像カレンダーの目視読みなど、テキスト収集で候補化できない情報源のために使う。title＋startDate＋venue が一致する既存イベントがあれば作らずその id を返す（冪等）。
+- `removeEvent({eventId})` または `removeEvent({title, startDate, venue})`：登録済みイベントを1件だけ削除する（内部用、UIには出さない）。候補IDが分からないイベントや直接登録したイベントの取り消し用。対象が無ければ ok=false で何もしない。
 - `getFavoriteKeywords()` / `addFavoriteKeyword({name})` / `removeFavoriteKeyword({name})`：お気に入り（チーム・団体・アーティスト）の登録リスト。会場系ソースの試合・ライブの取得フィルタに使う（詳細は 03）。追加・削除とも保存後に読み直した実リストを返す。削除は完全一致 1 件のみ。
 - `addSocialPosts({platform, storeName, text, url, postedAt})`：SNS 投稿の投入。URL で重複排除。
 - `addStoreCandidates(...)`：候補店舗の投入。実在確認できた店舗だけを渡す。登録済み・既存候補と店名が一致するものはスキップ。
