@@ -14,6 +14,7 @@
 - **stores**：スーパー店舗マスタ。店名、city、地区、住所、営業時間、公式 URL、チラシ URL、Instagram URL、X URL、照合キーワード、座標、並び順。
 - **store_candidates**：未登録の候補店舗（地図表示用）。店名、住所、営業時間、座標、公式 URL。
 - **social_posts**：店舗・チェーンのセール系 SNS 投稿。platform（x / instagram）、storeName、本文、URL、投稿日時。URL で重複排除。
+- **sns_targets**：毎朝の SNS チェック対象（設定画面で登録・削除）。kind（sale=セール情報／event=イベント告知）、platform（instagram / x / facebook / threads / keyword）、label（表示名）、account（ハンドルまたは検索キーワード）、note（運用メモ）。
 - **favorites**：行きたいを付けたイベント。
 - **calendar_reflections**：カレンダー反映を押したイベントの記録（冪等）。
 - **venue_coords**：会場名キー → 座標。主要会場を登録する。
