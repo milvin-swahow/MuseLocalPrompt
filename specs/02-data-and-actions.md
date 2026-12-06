@@ -13,7 +13,9 @@
 - **candidates**：イベント候補（未処理／処理済みの状態を持つ）。1 記事につき代表イベント 1 件。
 - **stores**：スーパー店舗マスタ。店名、city、地区、住所、営業時間、公式 URL、チラシ URL、Instagram URL、X URL、照合キーワード、座標、並び順。
 - **store_candidates**：未登録の候補店舗（地図表示用）。店名、住所、営業時間、座標、公式 URL。
-- **social_posts**：店舗・チェーンのセール系 SNS 投稿。platform（x / instagram）、storeName、本文、URL、投稿日時。URL で重複排除。
+- **bathhouses**：温浴施設マスタ。施設名、city、地区、住所、営業時間、平日大人料金、公式 URL、Instagram URL、X URL、特徴タグ、座標、並び順。**bathhouse_candidates** は未登録の候補施設（店名、住所、営業時間、座標、公式 URL）。
+- **malls**：大型商業施設マスタ。施設名、city、地区、住所、営業時間、公式 URL、イベントページ URL、Instagram URL、X URL、特徴タグ、座標、並び順。**mall_candidates** は未登録の候補施設（同型）。
+- **social_posts**：店舗・チェーンのセール系 SNS 投稿。platform（x / instagram）、storeName、本文、URL、投稿日時。URL で重複排除。kind で用途を分ける（sale=スーパーのセール、onsen_event=銭湯のイベント告知、mall_event=商業施設のイベント告知。互いに混ぜない）。
 - **sns_targets**：毎朝の SNS チェック対象（設定画面で登録・削除）。kind（sale=セール情報／event=イベント告知）、platform（instagram / x / facebook / threads / keyword）、label（表示名）、account（ハンドルまたは検索キーワード）、note（運用メモ）。
 - **favorites**：行きたいを付けたイベント。
 - **calendar_reflections**：カレンダー反映を押したイベントの記録（冪等）。
@@ -37,6 +39,7 @@
 - `getStatus()`：最終収集時刻と結果サマリ、記事数・イベント数・未処理候補数。
 - 地域・情報源の管理：`getRegions`、`addRegion`、`removeRegion`（配下の情報源・記事・イベントも削除）、`getSourceAdmin`、`addSource`（保存前に URL へ実際にアクセスして確認し、読めなければ ok=false と理由を返して保存しない）、`removeSource`。
 - 店舗の管理：`addStore`（店名のみ必須。座標が無ければ住所から引く。リンク類が空欄なら登録後に自動調査タスクを起動する）、`updateStore`（住所が変わったら座標を引き直す）、`removeStore`、`reorderStores`。
+- 施設の管理（銭湯・商業施設も店舗と同型）：`getBathhouses`、`getBathhouseLocations`、`getBathhouseCandidates`、追加・編集・削除・並び替え。`getMalls`、`getMallLocations`、`getMallCandidates` も同じ形。候補は登録済み施設と同一視できるものを除いて返し、候補から登録すると候補は消える。
 - 設定：`getAppSettings`、`setPlaceSetting({kind: weather|base, ...})`（住所・地名・駅名から座標を引く。引けなければエラーで設定は変えない）、`resetPlaceSetting({kind})`。
 
 ## 内部アクション（ホスト Muse 用）
@@ -49,6 +52,9 @@
 - `addSocialPosts({platform, storeName, text, url, postedAt})`：SNS 投稿の投入。URL で重複排除。
 - `addStoreCandidates(...)`：候補店舗の投入。実在確認できた店舗だけを渡す。登録済み・既存候補と店名が一致するものはスキップ。
 - `applyStoreLinks({storeId, url?, flyerUrl?, instagramUrl?, xUrl?, hours?})`：店舗リンクの紐付け。空欄の項目だけを埋め、入力済みは上書きしない。実際に確認できた値だけを渡す。
+- `applyBathhouseLinks({bathhouseId, instagramUrl?, xUrl?, hours?, fee?})`：銭湯のリンク・営業時間・料金の紐付け（applyStoreLinks と同型、空欄だけを埋める）。`applyMallLinks` も商業施設用に同型で用意する。
+- `addBathhouseCandidate(...)` / `addMallCandidate(...)`：候補施設の投入。実在（営業中）を確認できた施設だけを渡す。名前＋住所が登録済み施設・既存候補と一致するものはスキップ。閉店・休館中の施設は入れない。
+- `addMall({name, city, ...})`：商業施設の直接登録（名前＋住所で重複排除）。
 - `setVenueCoord({venueKey, lat, lng})`：会場座標の登録・更新。実在確認できた場合のみ。
 - `seedVenueCoords()` / `seedStores()`：初期データの冪等投入（構築時のみ）。
 
