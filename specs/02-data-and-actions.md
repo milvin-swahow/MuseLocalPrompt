@@ -13,7 +13,7 @@
 - **candidates**：イベント候補（未処理／処理済みの状態を持つ）。1 記事につき代表イベント 1 件。
 - **stores**：スーパー店舗マスタ。店名、city、地区、住所、営業時間、公式 URL、チラシ URL、Instagram URL、X URL、照合キーワード、座標、並び順。
 - **store_candidates**：未登録の候補店舗（地図表示用）。店名、住所、営業時間、座標、公式 URL。
-- **bathhouses**：温浴施設マスタ。施設名、city、地区、住所、営業時間、平日大人料金、公式 URL、Instagram URL、X URL、特徴タグ、座標、並び順。**bathhouse_candidates** は未登録の候補施設（店名、住所、営業時間、座標、公式 URL）。
+- **bathhouses**：温浴施設マスタ。施設名、city、地区、住所、営業時間、平日大人料金（下限 fee と任意の上限 feeMax。範囲料金は「◯円〜◯円」と表示し、候補→登録フォーム→登録カードまで引き継ぐ）、公式 URL、Instagram URL、X URL、特徴タグ、座標、並び順。**bathhouse_candidates** は未登録の候補施設（店名、住所、営業時間、料金の下限・上限、座標、公式 URL、SNS）。
 - **malls**：大型商業施設マスタ。施設名、city、地区、住所、営業時間、公式 URL、イベントページ URL、Instagram URL、X URL、特徴タグ、座標、並び順。**mall_candidates** は未登録の候補施設（同型）。
 - **social_posts**：店舗・チェーンのセール系 SNS 投稿。platform（x / instagram）、storeName、本文、URL、投稿日時。URL で重複排除。kind で用途を分ける（sale=スーパーのセール、onsen_event=銭湯のイベント告知、mall_event=商業施設のイベント告知。互いに混ぜない）。
 - **sns_targets**：毎朝の SNS チェック対象（設定画面で登録・削除）。kind（sale=セール情報／event=イベント告知）、platform（instagram / x / facebook / threads / keyword）、label（表示名）、account（ハンドルまたは検索キーワード）、note（運用メモ）。
@@ -53,7 +53,7 @@
 - `addSocialPosts({platform, storeName, text, url, postedAt})`：SNS 投稿の投入。URL で重複排除。
 - `addStoreCandidates(...)`：候補店舗の投入。実在確認できた店舗だけを渡す。登録済み・既存候補と店名が一致するものはスキップ。
 - `applyStoreLinks({storeId, url?, flyerUrl?, instagramUrl?, xUrl?, hours?})`：店舗リンクの紐付け。空欄の項目だけを埋め、入力済みは上書きしない。実際に確認できた値だけを渡す。
-- `applyBathhouseLinks({bathhouseId, instagramUrl?, xUrl?, hours?, fee?})`：銭湯のリンク・営業時間・料金の紐付け（applyStoreLinks と同型、空欄だけを埋める）。`applyMallLinks` も商業施設用に同型で用意する。
+- `applyBathhouseLinks({bathhouseId, instagramUrl?, xUrl?, hours?, fee?, feeMax?})`：銭湯のリンク・営業時間・料金（範囲の上限を含む）の紐付け（applyStoreLinks と同型、空欄だけを埋める）。候補の補足情報更新でも fee／feeMax を受け付ける。`applyMallLinks` も商業施設用に同型で用意する。
 - `addBathhouseCandidate(...)` / `addMallCandidate(...)`：候補施設の投入。実在（営業中）を確認できた施設だけを渡す。名前＋住所が登録済み施設・既存候補と一致するものはスキップ。閉店・休館中の施設は入れない。
 - `addMall({name, city, ...})`：商業施設の直接登録（名前＋住所で重複排除）。
 - `setVenueCoord({venueKey, lat, lng})`：会場座標の登録・更新。実在確認できた場合のみ。
