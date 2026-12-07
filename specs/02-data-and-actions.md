@@ -11,11 +11,12 @@
   - **periods（複数期間）**：開催日が飛び飛びのイベントは期間を複数持てる。カレンダーには期間内の日だけ出る。カードには全期間を併記し、カレンダー反映は最も近い期間を使う。
   - **datedItems（日付つき子催し）**：通期イベントの中の特定日の催し（例：フェア期間中の日替わり企画）。その日のカードに「この日の催し」として出す。フェア自体の期間は子催しの日だけに切り詰めない。開催期間は複数持てる（開始日〜終了日の 1 区間ではない）。開催日が分散するイベントは 1 枚のカードのまま、開催する期間だけを列挙する（例：ラーメンEXPO 2026 の第 1 幕〜第 6 幕、EXPO'70 スタンプラリーの春・夏・秋・冬ステージ）。期間ごとに区切り名（第 4 幕・冬ステージなど）を表示できる。
 - **candidates**：イベント候補（未処理／処理済みの状態を持つ）。1 記事につき代表イベント 1 件。
-- **stores**：スーパー店舗マスタ。店名、city、地区、住所、営業時間、公式 URL、チラシ URL、Instagram URL、X URL、照合キーワード、座標、並び順。
-- **store_candidates**：未登録の候補店舗（地図表示用）。店名、住所、営業時間、座標、公式 URL。
-- **bathhouses**：温浴施設マスタ。施設名、city、地区、住所、営業時間、平日大人料金（下限 fee と任意の上限 feeMax。範囲料金は「◯円〜◯円」と表示し、候補→登録フォーム→登録カードまで引き継ぐ）、公式 URL、Instagram URL、X URL、特徴タグ、座標、並び順。**bathhouse_candidates** は未登録の候補施設（店名、住所、営業時間、料金の下限・上限、座標、公式 URL、SNS）。
-- **malls**：大型商業施設マスタ。施設名、city、地区、住所、営業時間、公式 URL、イベントページ URL、Instagram URL、X URL、特徴タグ、座標、並び順。**mall_candidates** は未登録の候補施設（同型）。
-- **social_posts**：店舗・チェーンのセール系 SNS 投稿。platform（x / instagram）、storeName、本文、URL、投稿日時。URL で重複排除。kind で用途を分ける（sale=スーパーのセール、onsen_event=銭湯のイベント告知、mall_event=商業施設のイベント告知。互いに混ぜない）。
+- **stores**：スーパー店舗マスタ。店名、city、地区、住所、営業時間、電話番号、公式 URL、チラシ URL、Instagram URL、X URL、照合キーワード、座標、並び順。
+- **store_candidates**：未登録の候補店舗（地図表示用）。店名、住所、営業時間、電話番号、座標、公式 URL。
+- **bathhouses**：温浴施設マスタ。施設名、city、地区、住所、営業時間、電話番号、平日大人料金（下限 fee と任意の上限 feeMax。範囲料金は「◯円〜◯円」と表示し、候補→登録フォーム→登録カードまで引き継ぐ）、公式 URL、Instagram URL、X URL、特徴タグ、座標、並び順。**bathhouse_candidates** は未登録の候補施設（店名、住所、営業時間、電話番号、料金の下限・上限、座標、公式 URL、SNS）。
+- **malls**：大型商業施設マスタ。施設名、city、地区、住所、営業時間、電話番号、公式 URL、イベントページ URL、Instagram URL、X URL、特徴タグ、座標、並び順。**mall_candidates** は未登録の候補施設（同型）。
+- **mall_shops**：商業施設内の「気になる店舗」ウォッチリスト。所属商業施設、店名、フロア、公式 URL、チラシ URL、Instagram URL、X URL、並び順。全テナントは登録せず、本人が気になる店舗だけを持つ。店舗削除時はその店舗のお買い得投稿と専用SNSチェック対象も整理し、すぐ元に戻せる。
+- **social_posts**：店舗・チェーンのセール系 SNS 投稿。platform（x / instagram）、storeName、本文、URL、投稿日時。URL で重複排除。kind で用途を分ける（sale=スーパーのセール、shop_sale=商業施設内の気になる店舗のお買い得、onsen_event=銭湯のイベント告知、mall_event=商業施設のイベント告知。互いに混ぜない）。
 - **sns_targets**：毎朝の SNS チェック対象（設定画面で登録・削除）。kind（sale=セール情報／event=イベント告知）、platform（instagram / x / facebook / threads / keyword）、label（表示名）、account（ハンドルまたは検索キーワード）、note（運用メモ）。
 - **favorites**：行きたいを付けたイベント。
 - **calendar_reflections**：カレンダー反映を押したイベントの記録（冪等）。
