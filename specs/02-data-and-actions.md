@@ -15,7 +15,7 @@
 - **store_candidates**：未登録の候補店舗（地図表示用）。店名、住所、営業時間、電話番号、座標、公式 URL。
 - **bathhouses**：温浴施設マスタ。施設名、city、地区、住所、営業時間、電話番号、平日大人料金（下限 fee と任意の上限 feeMax。範囲料金は「◯円〜◯円」と表示し、候補→登録フォーム→登録カードまで引き継ぐ）、公式 URL、Instagram URL、X URL、特徴タグ、座標、並び順。**bathhouse_candidates** は未登録の候補施設（店名、住所、営業時間、電話番号、料金の下限・上限、座標、公式 URL、SNS）。
 - **malls**：大型商業施設マスタ。施設名、city、地区、住所、営業時間、電話番号、公式 URL、イベントページ URL、Instagram URL、X URL、特徴タグ、座標、並び順。**mall_candidates** は未登録の候補施設（同型）。
-- **mall_shops**：商業施設内の「気になる店舗」ウォッチリスト。所属商業施設、店名、フロア、公式 URL、チラシ URL、Instagram URL、X URL、並び順。全テナントは登録せず、本人が気になる店舗だけを持つ。店舗削除時はその店舗のお買い得投稿と専用SNSチェック対象も整理し、すぐ元に戻せる。
+- **mall_shops**：商業施設内の「気になる店舗」ウォッチリスト。所属商業施設、店名、フロア、電話番号、公式 URL、チラシ URL、Instagram URL、X URL、並び順。全テナントは登録せず、本人が気になる店舗だけを持つ。店舗削除時はその店舗のお買い得投稿と専用SNSチェック対象も整理し、すぐ元に戻せる。
 - **social_posts**：店舗・チェーンのセール系 SNS 投稿。platform（x / instagram）、storeName、本文、URL、投稿日時。URL で重複排除。kind で用途を分ける（sale=スーパーのセール、shop_sale=商業施設内の気になる店舗のお買い得、onsen_event=銭湯のイベント告知、mall_event=商業施設のイベント告知。互いに混ぜない）。
 - **sns_targets**：毎朝の SNS チェック対象（設定画面で登録・削除）。kind（sale=セール情報／event=イベント告知）、platform（instagram / x / facebook / threads / keyword）、label（表示名）、account（ハンドルまたは検索キーワード）、note（運用メモ）。
 - **favorites**：行きたいを付けたイベント。
