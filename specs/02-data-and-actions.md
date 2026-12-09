@@ -24,6 +24,7 @@
 - **favorites**：行きたいを付けたイベント。
 - **calendar_reflections**：カレンダー反映を押したイベントの記録（冪等）。
 - **venue_coords**：会場名キー → 座標。主要会場を登録する。
+- **駐車場情報**：駅チカ単独店舗・商業施設内店舗・候補施設の店舗・スーパー・銭湯・商業施設と各未登録候補は、駐車場の有無を「あり／なし／未確認」の3状態（parking: true／false／null）と、台数・無料／有料・提携駐車場・施設駐車場などの短い補足（parkingNote）で持つ。公式確認できたものだけを入れ、未確認は推測で埋めない。商業施設内店舗でも施設に駐車場があるからといって自動で「あり」にしない。候補→登録、登録解除で候補へ戻る場合も引き継ぐ。
 - **app_settings**：天気の対象地域、距離の基準地点（どちらも名前＋座標）。未設定時は構築時に決めた既定値。
 
 ## 公開アクション
@@ -60,6 +61,7 @@
 - `applyBathhouseLinks({bathhouseId, instagramUrl?, xUrl?, hours?, fee?, feeMax?})`：銭湯のリンク・営業時間・料金（範囲の上限を含む）の紐付け（applyStoreLinks と同型、空欄だけを埋める）。候補の補足情報更新でも fee／feeMax を受け付ける。`applyMallLinks` も商業施設用に同型で用意する。
 - `addBathhouseCandidate(...)` / `addMallCandidate(...)`：候補施設の投入。実在（営業中）を確認できた施設だけを渡す。名前＋住所が登録済み施設・既存候補と一致するものはスキップ。閉店・休館中の施設は入れない。
 - `addMall({name, city, ...})`：商業施設の直接登録（名前＋住所で重複排除）。
+- `applyParkingInfo({items})`：公式確認済みの駐車場情報（parking／parkingNote）だけを一括で反映する。対象は種別（kind）とID、または店名・施設名で特定し、他の項目には触れない。未確認（null）へ戻すこともでき、見つからない対象は結果に返す。
 - `setVenueCoord({venueKey, lat, lng})`：会場座標の登録・更新。実在確認できた場合のみ。
 - `seedVenueCoords()` / `seedStores()`：初期データの冪等投入（構築時のみ）。
 
